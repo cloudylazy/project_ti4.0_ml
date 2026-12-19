@@ -1,0 +1,5 @@
+.bootstrap/
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.runtime/

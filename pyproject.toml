@@ -1,0 +1,15 @@
+[project]
+name = "satellite-diagnostics"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "jupyterlab>=4,<5",
+    "nbconvert>=7,<8",
+    "ipykernel>=6",
+    "numpy>=2,<3",
+    "pandas>=2.2,<4",
+    "matplotlib>=3.9,<4",
+    "seaborn>=0.13.2",
+    "scikit-learn>=1.6,<2",
+    "torch>=2.6,<3",
+]
