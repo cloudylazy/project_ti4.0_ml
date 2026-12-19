@@ -1,23 +1,19 @@
 # Диагностика космического аппарата
 
-**project_ti4.0_ml**  
-Project for analysing data anomalies in cosmic ship's sensors using ml algorythms
+В ноутбуке `satellite.ipynb` модели определяют режим работы аппарата по показаниям шести датчиков и выделяют необычные измерения для проверки.
 
-Откройте `start.cmd` двойным щелчком в Windows. В браузере появится JupyterLab с выполненным `satellite.ipynb`. Чтобы пересчитать результаты, выберите **Kernel → Restart Kernel and Run All Cells**. Пока работает JupyterLab, оставьте окно терминала открытым. Для остановки нажмите Ctrl+C в терминале и подтвердите выход.
+## Окружение и библиотеки
 
-## Установка на другом компьютере
+- Python 3.12 и uv для установки зависимостей. Достаточно обычного процессора.
+- JupyterLab, ipykernel и nbconvert для работы с ноутбуком.
+- pandas и NumPy для обработки данных.
+- scikit-learn и PyTorch для обучения моделей.
+- Matplotlib и Seaborn для графиков.
 
-Скопируйте ноутбук, исходный CSV с исходным именем, `start.cmd`, `pyproject.toml` и `uv.lock` в одну папку. Локальное окружение переносить не нужно. Если uv ещё не установлен, выполните `python -m pip install uv`. Из папки проекта запустите
+## Локальный запуск
 
-```powershell
-uv sync --locked
-uv run --locked python -m jupyterlab satellite.ipynb
-```
-
-Для первой установки нужен интернет. Для расчётов достаточно CPU. При открытии в VS Code выберите ядро из `.venv`.
-
-## Содержание
-
-Разделы 1–6 включают исследование данных, подготовку, логистическую регрессию, K-Means, MLP и разбор восьми измерений. Далее идут дополнительные задания A (DBSCAN, §7), C (PCA, §8) и E (1D-CNN, §9). В §10 приведены выводы для исходного CSV. При замене данных текстовые выводы нужно пересмотреть.
-
-Для проверки из командной строки выполните `uv run --locked python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=180 satellite.ipynb`. Команда обновляет сохранённые результаты.
+1. Скачайте и распакуйте проект. Откройте терминал в папке с `satellite.ipynb`.
+2. Если uv ещё не установлен, выполните `python -m pip install uv`.
+3. Выполните `uv sync --locked`. Команда создаст окружение `.venv` и установит зависимости.
+4. В Windows дважды щёлкните по `start.cmd` или запустите JupyterLab из терминала командой `uv run --locked python -m jupyterlab satellite.ipynb`.
+5. Чтобы заново обучить модели и обновить графики, выберите **Run → Run All Cells**.
